@@ -1,28 +1,65 @@
 # Network Configuration
 
-This document describes the network configuration of my home lab and the technologies used to provide connectivity and remote administration.
+This document describes the network architecture, connectivity and remote administration configuration of my home lab.
 
 ## 1. Network Overview
 
-The home lab currently uses a home internet connection and a wireless connection for its primary server.
+The primary home server connects to the home network using Wi-Fi. It also uses Tailscale for remote connectivity and Docker for container networking.
 
-### Primary Server
+## 2. Primary Server Network Configuration
 
 | Setting | Configuration |
 |---|---|
 | Hostname | `lemonpawpi` |
 | Network interface | `wlp1s0` |
 | Connection type | Wi-Fi |
-| Remote access | SSH |
+| LAN address | DHCP-assigned |
+| Default gateway | Home router |
 | Remote connectivity | Tailscale |
+| Docker interface | `docker0` |
+| Docker network | `172.17.0.0/16` |
 
-## 2. Remote Administration
+*Private IP addresses are intentionally omitted from this public document.*
+
+## 3. Network Interfaces
+
+The following interfaces were identified using:
+
+```bash
+ip -br addr
+```
+
+| Interface | Purpose |
+|---|---|
+| `lo` | Local loopback interface |
+| `wlp1s0` | Wireless LAN connectivity |
+| `tailscale0` | Tailscale virtual network interface |
+| `docker0` | Docker bridge network |
+| `veth` | Virtual Ethernet interface connecting container networking |
+
+## 4. Routing Configuration
+
+The server uses the home router as its default gateway.
+
+The routing table was inspected using:
+
+```bash
+ip route
+```
+
+The following networks were identified:
+
+- Default route through the home router.
+- Local home network route.
+- Docker bridge network route.
+
+## 5. Remote Administration
 
 ### SSH
 
-Secure Shell (SSH) is used to remotely administer the Ubuntu Server.
+SSH is used to administer the Ubuntu Server remotely.
 
-Example connection:
+Example:
 
 ```bash
 ssh lemonpaw@<server-ip>
@@ -30,43 +67,68 @@ ssh lemonpaw@<server-ip>
 
 ### Tailscale
 
-Tailscale provides secure connectivity between authorised devices.
+Tailscale provides a separate virtual network interface for remote connectivity.
 
-It allows remote access to the home lab without requiring direct exposure of SSH to the public internet.
+The server has an assigned Tailscale IPv4 address.
 
-## 3. DNS Configuration
+This allows authorised devices to connect remotely without requiring direct public exposure of SSH.
 
-DNS translates domain names into IP addresses.
+## 6. Docker Networking
 
-DNS configuration has been an area of experimentation in this home lab, particularly during Pi-hole deployment and CasaOS installation attempts.
+Docker uses a bridge network to provide connectivity to containers.
 
-Further DNS configuration and troubleshooting will be documented here.
+The primary Docker interface is:
 
-## 4. Network Architecture
+`docker0`
 
-The current network architecture consists of:
+The default bridge network uses:
+
+`172.17.0.0/16`
+
+### Uptime Kuma
+
+Uptime Kuma is deployed inside a Docker container.
+
+| Setting | Value |
+|---|---|
+| Container name | `uptimekuma` |
+| Container status | Healthy |
+| Container port | `3001` |
+| Published host port | `3001` |
+| Protocol | TCP |
+
+The application is published on the host's network interfaces.
+
+Firewall rules and external accessibility should be reviewed as part of the server security configuration.
+
+## 7. Network Architecture
+
+The home lab currently consists of:
 
 - Home router.
-- Primary Ubuntu Server.
-- Windows administration computer.
-- iPhone.
-- Tailscale connectivity.
+- Ubuntu Server.
+- Wireless network connectivity.
+- Tailscale remote connectivity.
+- Docker bridge networking.
+- Uptime Kuma monitoring service.
 
-A network topology diagram will be added as the infrastructure develops.
+A network topology diagram will be maintained as the infrastructure develops.
 
-## 5. Future Improvements
+## 8. Future Improvements
 
-- Document the current LAN addressing scheme.
+- Investigate DHCP reservations or static addressing.
+- Document firewall configuration.
+- Review Docker port exposure.
+- Verify remote connectivity from authorised devices.
 - Improve network monitoring.
 - Investigate DNS configuration.
-- Explore firewall management.
-- Document secure remote access.
 - Explore network segmentation.
 
-## 6. Security Considerations
+## 9. Security Considerations
 
-- Avoid exposing unnecessary services to the public internet.
-- Use SSH authentication securely.
-- Keep server software updated.
+- Avoid unnecessary public exposure of services.
+- Use secure SSH authentication.
+- Restrict access to administrative dashboards.
+- Keep the operating system and containers updated.
 - Protect Tailscale authentication credentials.
-- Never publish private IP details, passwords or access tokens unnecessarily.
+- Avoid publishing private IP addresses, passwords and access tokens.
