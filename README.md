@@ -242,6 +242,28 @@ Sensitive information such as passwords, API keys, authentication tokens and pri
 
 ---
 
+## 11. Infrastructure & Screenshots
+
+The following screenshots provide visual evidence of the current home lab infrastructure and deployed services.
+
+### Server Overview
+
+Basic system information from the primary Ubuntu Server, including operating system, hardware resources and storage.
+
+![Ubuntu Server Overview](images/server-overview.png)
+
+### Docker Containers
+
+Running Docker containers and their current statuses.
+
+![Docker Containers](images/docker-containers.png)
+
+### Uptime Kuma Monitoring
+
+Uptime Kuma dashboard showing the initial monitoring configuration and service availability.
+
+![Uptime Kuma Dashboard](images/uptime-kuma-dashboard.png)
+
 **Project status:** Actively developing.
 
 *Learn by building. Improve by troubleshooting. Document everything.*
