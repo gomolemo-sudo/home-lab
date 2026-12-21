@@ -21,8 +21,8 @@ This document records the current home-lab setup and provides a repeatable check
 Install Ubuntu Server on the host using the official Ubuntu installation media and record the release and hardware details. Once the first boot is complete, confirm the system identity and network state:
 
 ```bash
- hostnamectl
- ip -brief address
+hostnamectl
+ip -brief address
 ```
 
 Keep the server on a trusted network during initial setup. Apply operating-system updates using the normal Ubuntu package-management process, and record any non-default configuration made during installation.
