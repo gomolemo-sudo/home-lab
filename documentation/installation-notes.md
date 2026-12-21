@@ -1,80 +1,54 @@
 # Installation Notes
 
-This document records the current home-lab setup and provides a repeatable checklist for rebuilding or extending it. Update it when hardware, operating-system, network, or service configuration changes. Do not publish passwords, tokens, private keys, or sensitive network details.
+This document records the installation, configuration and setup procedures performed during the development of my home lab.
 
-## Current server
+## 1. Server Environment
 
-| Item | Current setup |
+| Component | Details |
 |---|---|
-| Hardware | Connex L1430-Pro repurposed laptop |
 | Hostname | `lemonpawpi` |
-| Operating system | Ubuntu Server 24.04.5 LTS |
+| Operating System | Ubuntu Server 24.04.5 LTS |
 | Architecture | x86_64 |
-| Memory | 4 GB (about 3.6 GiB available) |
-| Network | Wi-Fi; interface `wlp1s0` |
-| Administration | SSH and Tailscale |
+| RAM | 4 GB |
+| Primary Server | Connex L1430-Pro |
 
-## Setup checklist
+## 2. Installed Software
 
-### 1. Install and confirm Ubuntu Server
+| Software | Purpose | Status |
+|---|---|---|
+| Ubuntu Server | Server operating system | Installed |
+| OpenSSH | Remote server administration | Configured |
+| Tailscale | Secure remote connectivity | Installed |
+| Docker | Application containerisation | Installed |
+| Uptime Kuma | Service availability monitoring | Operational |
+| CasaOS | Server application management | Pending installation |
 
-Install Ubuntu Server on the host using the official Ubuntu installation media and record the release and hardware details. Once the first boot is complete, confirm the system identity and network state:
+## 3. Installation Records
 
-```bash
-hostnamectl
-ip -brief address
-```
+### Ubuntu Server
+- Installed Ubuntu Server on repurposed laptop hardware.
+- Configured the hostname.
+- Configured network connectivity.
+- Established remote administration.
 
-Keep the server on a trusted network during initial setup. Apply operating-system updates using the normal Ubuntu package-management process, and record any non-default configuration made during installation.
+### Docker
+- Installed Docker to run containerised applications.
+- Deployed Uptime Kuma as an initial application.
 
-### 2. Configure remote administration
+### Uptime Kuma
+- Accessed the web dashboard.
+- Created an account.
+- Configured the first monitoring check.
+- Verified that the monitor reported an UP status.
 
-Confirm that SSH works from a trusted device on the local network before relying on remote access. Tailscale is also installed on the server, Windows computer, and iPhone for remote connectivity. Test access before disconnecting a local console, and do not expose SSH directly to the public internet.
+## 4. Future Installation Records
 
-Example SSH connection:
+Additional installations and configuration procedures will be documented here as the home lab expands.
 
-```bash
-ssh lemonpaw@<tailscale-ip>
-```
+## 5. References
 
-Replace the placeholder with the server's current Tailscale address; do not commit private addresses or credentials to this repository.
-
-### 3. Install and verify Docker
-
-Docker is used to run containerised applications. Use Docker's official Ubuntu installation documentation for the chosen installation method, then verify the installation and service state:
-
-```bash
-docker --version
-sudo systemctl status docker
-sudo docker ps
-```
-
-Official guide: [Install Docker Engine on Ubuntu](https://docs.docker.com/engine/install/ubuntu/).
-
-Before deploying a container, record its purpose, image, ports, persistent data location, restart behaviour, and how to verify that it is healthy. Back up persistent data before changing or removing a service.
-
-### 4. Record application status
-
-- **Uptime Kuma:** operational; the dashboard is accessible and a first monitor has reported **UP**.
-- **CasaOS:** installation is pending. An earlier attempt failed with `curl: (6) Could not resolve host: get.casaos.io`. Resolve and verify normal system DNS first; do not treat successful direct DNS queries alone as proof that applications can resolve hostnames.
-- **Pi-hole:** removed. Network-wide DNS filtering was not configured because access to the ISP router administration interface was unavailable.
-
-For each new service, note its installation date, deployment method, configuration files, data locations, access method, and rollback or removal steps. Keep secrets out of the notes.
-
-## Troubleshooting checks
-
-When an installation cannot reach a host, check the network and system resolver before retrying:
-
-```bash
-ip -brief address
-resolvectl status
-getent hosts get.casaos.io
-```
-
-Record the exact error, the checks performed, and any changes made. See the project's troubleshooting and network-configuration documentation when those pages are available.
-
-## Change log
-
-| Date | Change |
-|---|---|
-| December 2026 | Recorded the current Ubuntu Server, remote-access, Docker, and service status from the project README. |
+Official documentation:
+- [Ubuntu Server](https://ubuntu.com/server/docs)
+- [Docker Documentation](https://docs.docker.com/)
+- [Tailscale Documentation](https://tailscale.com/kb/)
+- [Uptime Kuma](https://github.com/louislam/uptime-kuma)
